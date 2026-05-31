@@ -1,0 +1,84 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-wikimedia-recentchanges"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Wikimedia MediaWiki recent changes subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-wikimedia-recentchanges"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "wikimedia.recentchange/list",
+  "wikimedia.recentchange/get",
+  "wikimedia.recentchange/schema",
+  "health/check",
+]
+subject_kinds = ["wikimedia.recentchange"]
+
+[[env]]
+key = "WIKIMEDIA_API_URL"
+description = "MediaWiki API URL. Defaults to https://www.mediawiki.org/w/api.php."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_WEB_URL"
+description = "MediaWiki page URL base. Defaults to https://www.mediawiki.org/wiki."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_TYPES"
+description = "Optional recent changes type filter such as edit|new|log."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_NAMESPACE"
+description = "Optional namespace id filter such as 0, 1, or 12."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_SHOW"
+description = "Optional rcshow filter such as !bot, bot, anon, !minor, or patrolled."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_TAG"
+description = "Optional tag filter."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_USER"
+description = "Optional exact username filter."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_FROM"
+description = "Optional start timestamp for rcstart."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_TO"
+description = "Optional end timestamp for rcend."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_RC_DIR"
+description = "Recent changes direction, older or newer. Defaults to older."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_QUERY"
+description = "Optional local text query applied to recent change metadata."
+required = false
+
+[[env]]
+key = "WIKIMEDIA_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 50."
+required = false
